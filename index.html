@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Gestão de Frotas | SESI</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav>
+    <div class="logo">SISTEMA FIEP | SESI</div>
+    <div style="font-size: 0.8rem;">GESTÃO DE FROTAS v1.0</div>
+</nav>
+
+<section class="hero">
+    <div class="hero-content">
+        <h1>Gestão de Frotas: <br>Cresce a eficiência, cresce quem faz!</h1>
+        <p>Portal oficial de agendamento do Sesi Paraná. <br>Selecione um veículo abaixo para verificar a disponibilidade e realizar sua reserva.</p>
+    </div>
+</section>
+
+<div class="container">
+    <div class="content-card">
+        
+        <section id="view-plates">
+            <h2 style="color: var(--sesi-blue); margin-top: 0;">Veículos Disponíveis</h2>
+            <div class="plate-grid">
+                <div class="plate-card" onclick="selectPlate('ABC-1234')">ABC-1234</div>
+                <div class="plate-card" onclick="selectPlate('XYZ-5678')">XYZ-5678</div>
+                <div class="plate-card" onclick="selectPlate('KJD-0921')">KJD-0921</div>
+                <div class="plate-card" onclick="selectPlate('BRA-2E19')">BRA-2E19</div>
+            </div>
+        </section>
+
+        <section id="view-calendar" class="hidden">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <button class="btn btn-ghost" onclick="showPlates()">← Voltar</button>
+                <h2 id="calendar-title" style="color: var(--sesi-blue);">Veículo: ---</h2>
+                <div style="font-weight: bold;">Abril 2026</div>
+            </div>
+            <div class="calendar-grid" id="calendar-days"></div>
+        </section>
+
+        <section id="view-form" class="hidden">
+            <h2 id="form-title" style="color: var(--sesi-blue);">Formulário de Agendamento</h2>
+            <form id="schedule-form" style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                <div class="form-group">
+                    <label>Nome Completo</label>
+                    <input type="text" id="nome" class="form-input" placeholder="Nome do Condutor">
+                </div>
+                <div class="form-group">
+                    <label>Matrícula Funcional</label>
+                    <input type="text" id="matricula" class="form-input" placeholder="000000-0">
+                </div>
+                <div class="form-group">
+                    <label>Destino</label>
+                    <input type="text" id="destino" class="form-input" placeholder="Cidade / Unidade">
+                </div>
+                <div class="form-group">
+                    <label>Unidade / Departamento</label>
+                    <input type="text" id="empresa" class="form-input" placeholder="Ex: SESI Curitiba">
+                </div>
+                <div class="form-group" style="grid-column: span 2;">
+                    <label>Finalidade do Serviço</label>
+                    <input type="text" id="servico" class="form-input" placeholder="Descrição breve do serviço">
+                </div>
+                
+                <div style="grid-column: span 2; display: flex; justify-content: flex-end; gap: 10px;">
+                    <button type="button" class="btn btn-ghost" onclick="showCalendar()">Cancelar</button>
+                    <button type="button" class="btn btn-success" onclick="confirmSchedule()">Confirmar Agendamento</button>
+                </div>
+            </form>
+        </section>
+
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
